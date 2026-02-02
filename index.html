@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Special Question 💖</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial';
+  text-align: center;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 120px;
+}
+
+h1 {
+  color: white;
+  text-shadow: 2px 2px 4px #000;
+  animation: fadeIn 2s ease;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+#noBtn {
+  background-color: #ff4d4d;
+  color: white;
+  position: absolute;
+}
+
+.message {
+  color: white;
+  font-size: 20px;
+  margin-top: 20px;
+  min-height: 30px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 4s infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-300px); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1 id="question">Subha will you be mine forever? 💘</h1>
+
+  <button id="yesBtn" onclick="yesClick()">YES</button>
+  <button id="noBtn" onmouseover="moveNo()">NO</button>
+
+  <div class="message" id="msg"></div>
+</div>
+
+<script>
+
+let yesSize = 18;
+let messages = [
+  "Subha No rey? ",
+  "Testo nagara na. ",
+  "Give it a chance ",
+  "Subha Iloveyou please ",
+  "Pretty gorgeous beautiful cutie Subha please? ",
+  "hera hera thikai xa ",
+  "Last chance! "
+];
+
+let index = 0;
+
+function moveNo() {
+  let btn = document.getElementById("noBtn");
+
+  let x = Math.random() * (window.innerWidth - 100);
+  let y = Math.random() * (window.innerHeight - 50);
+
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+
+  document.getElementById("msg").innerHTML = messages[index];
+
+  index++;
+  if (index >= messages.length) {
+    index = 0;
+  }
+
+  yesSize += 5;
+  document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+}
+
+function yesClick() {
+  document.body.innerHTML = `
+    <div style='margin-top:150px;'>
+      <h1 style='color:white;'>YAYYYYY! 💖</h1>
+      <h2 style='color:white;'>Ishan the Happiest man alive... </h2>
+      <p style='color:white;font-size:20px;'> 💍💕 Iloveyouuuuuuuuuuu</p>
+    </div>
+  `;
+
+  startConfetti();
+  createHearts();
+}
+
+function createHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.top = "90vh";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }, 300);
+}
+
+function startConfetti() {
+  for (let i = 0; i < 100; i++) {
+    let confetti = document.createElement("div");
+
+    confetti.style.position = "absolute";
+    confetti.style.width = "10px";
+    confetti.style.height = "10px";
+    confetti.style.backgroundColor =
+      "#" + Math.floor(Math.random()*16777215).toString(16);
+
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.top = Math.random() * 100 + "vh";
+
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+      confetti.remove();
+    }, 3000);
+  }
+}
+
+</script>
+
+</body>
+</html>
